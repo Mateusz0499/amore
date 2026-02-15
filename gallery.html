@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>📸 Album</title>
+  <link rel="stylesheet" href="./css/gallery.css" />
+</head>
+<body>
+  <!-- Intro "slide" (stile sito principale) -->
+  <section class="intro is-hidden" id="intro" aria-label="Introduzione album">
+    <div class="intro-card">
+      <div class="intro-badge">💘</div>
+      <div class="intro-type" aria-live="polite">
+        <span id="introText"></span><span class="cursor" aria-hidden="true">|</span>
+      </div>
+      <div class="intro-actions" aria-label="Azioni">
+        <button class="intro-btn" id="introBack" type="button">Torna alle foto ↩</button>
+        <button class="intro-btn secondary" id="introContinue" type="button">💌 Continuiamo</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="gallery-root" id="galleryRoot">
+    <header class="ios-player" aria-label="Lettore multimediale">
+      <button class="ios-fs" id="btnFs" type="button" aria-label="Schermo intero">⛶</button>
+
+      <div class="ios-player-title" id="trackTitle">La nostra canzone</div>
+
+      <input id="seek" class="ios-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posizione brano" />
+
+      <div class="ios-time">
+        <span id="tCur">0:00</span>
+        <span id="tDur">-0:00</span>
+      </div>
+
+      <div class="ios-controls">
+        <button class="ios-btn ghost" id="btnPrevTrack" type="button" aria-label="Canzone precedente">⏮</button>
+        <button class="ios-btn" id="btnBack10" type="button" aria-label="Indietro 10 secondi">⏪</button>
+        <button class="ios-btn big" id="btnPlay" type="button" aria-label="Play/Pausa">▶</button>
+        <button class="ios-btn" id="btnFwd10" type="button" aria-label="Avanti 10 secondi">⏩</button>
+        <button class="ios-btn ghost" id="btnNextTrack" type="button" aria-label="Canzone successiva">⏭</button>
+      </div>
+
+      <div class="ios-volume">
+        <span class="vol-ico" aria-hidden="true">🔈</span>
+        <input id="vol" class="ios-vol" type="range" min="0" max="1" value="0.8" step="0.01" aria-label="Volume" />
+        <span class="vol-ico" aria-hidden="true">🔊</span>
+      </div>
+
+      <audio id="audio" preload="auto"></audio>
+    </header>
+
+    <main class="stage" aria-label="Album foto">
+      <button class="nav left" id="prev" type="button" aria-label="Foto precedente">❮</button>
+
+      <figure class="frame" aria-label="Foto">
+        <img id="photo" alt="Foto" />
+      </figure>
+
+      <button class="nav right" id="next" type="button" aria-label="Foto successiva">❯</button>
+    <div id="status" class="status"></div>
+</main>
+    <div class="end-cta is-hidden" aria-label="Messaggio finale">
+      <button class="end-btn" id="futureBtn" type="button">✨ E poi…</button>
+    </div>
+
+
+    <footer class="thumbs" aria-label="Anteprime">
+      <button class="thumbs-nav" id="thumbPrev" type="button" aria-label="Anteprime precedenti">❮</button>
+      <div class="thumbs-viewport">
+        <div class="thumbs-row" id="thumbsRow"></div>
+      </div>
+      <button class="thumbs-nav" id="thumbNext" type="button" aria-label="Anteprime successive">❯</button>
+    </footer>
+  </div>
+
+  <!-- cache-busting per Safari/GitHub Pages: cambia v=1 quando aggiorni i file -->
+  <script src="./js/media-manifest.js?v=1"></script>
+  <script src="./js/gallery.js?v=1"></script>
+</body>
+</html>

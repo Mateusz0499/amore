@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>💘 Per Te • v0.8.1-full-story-fixed</title>
+  <!-- cache-busting per Safari/GitHub Pages: cambia v=1 quando aggiorni i file -->
+  <link rel="stylesheet" href="./css/style.css?v=3" />
+</head>
+<body>
+  <div class="bg-hearts" aria-hidden="true"></div>
+
+  <div class="slides" id="slides" data-count="7">
+
+    <!-- SLIDE 1: accesso + password + festa + indizio -->
+    <section class="slide" id="slide1" aria-label="Accesso">
+      <main class="wrap">
+        <div class="card" id="card">
+          <div class="screen" id="welcomeScreen">
+            <div class="badge">San Valentino 💘</div>
+            <h1 class="title">Benvenuto</h1>
+            <p class="subtitle">Ho preparato una piccola cosa per noi…</p>
+            <div class="actions">
+              <button class="btn primary" id="btnAccess" type="button">Accedi</button>
+            </div>
+          </div>
+
+          <div class="screen" id="passScreen" hidden>
+            <div class="badge">Solo per te 🔒</div>
+            <h1 class="title">Password</h1>
+
+            <div class="passcode" id="passcodeDisplay" aria-label="Passcode" tabindex="0">
+              <span class="slot" id="s0">-</span><span class="slot" id="s1">-</span>
+              <span class="gap" aria-hidden="true"></span>
+              <span class="slot" id="s2">-</span><span class="slot" id="s3">-</span>
+              <span class="gap" aria-hidden="true"></span>
+              <span class="slot" id="s4">-</span><span class="slot" id="s5">-</span><span class="slot" id="s6">-</span><span class="slot" id="s7">-</span>
+            </div>
+
+            <input id="passInput" class="hidden-input" inputmode="numeric" autocomplete="off" />
+
+            <div class="actions actions-pass">
+              <button class="btn ghost btn-back" id="btnBack" type="button">Indietro</button>
+              <button class="btn ghost btn-hint" id="btnHint" type="button">Indizio ✨</button>
+              <span class="actions-spacer" aria-hidden="true"></span>
+            </div>
+
+            <p class="hint" id="hintMsg"></p>
+          </div>
+</div>
+      </main>
+
+      <div class="celebration" id="celebration" hidden aria-hidden="true">
+        <div class="balloons" id="balloons" aria-hidden="true"></div>
+        <div class="horn" aria-hidden="true"><div class="horn-emoji">🎺</div></div>
+        <div class="confetti-burst" id="confettiBurst" aria-hidden="true"></div>
+      </div>
+
+      <button class="btn primary btn-proceed" id="btnProceed" type="button" hidden>
+        Prosegui ➜
+      </button>
+
+      <!-- INDIZIO OVERLAY -->
+      <div class="hintOverlay" id="hintOverlay" hidden aria-hidden="true">
+        <div class="hintCard" role="dialog" aria-modal="true" aria-label="Indizio puzzle">
+          <header class="hintTop">
+            <div class="badge">Indizio ✨</div>
+            <div class="hintHead">
+              <div class="hintTitle">Trova il messaggio</div>
+              <div class="hintSub">Sposta via i pezzetti della foto nella cartellina 📁</div>
+            </div>
+          </header>
+
+          <div class="hintStage">
+            <div class="boardWrap">
+              <div class="board" id="hintBoard" aria-label="Puzzle foto">
+                <div class="behind">
+                  <div class="behind-text" id="behindText">
+                    <div class="behind-small">il giorno in cui tutto è cominciato 💘</div>
+                    <div class="behind-small">…e abbiamo iniziato a scoprire la nostra “pazzia” 😄</div>
+                  </div>
+                </div>
+              </div>
+              <div class="progress" id="hintProgress">0 / 0</div>
+            </div>
+
+            <aside class="side">
+              <div class="folder" id="hintFolder" aria-label="Cartellina">
+                <div class="folder-icon">📁</div>
+                <div class="folder-label">Cartellina</div>
+                <div class="folder-sub">Trascina qui</div>
+              </div>
+
+              <button class="btn ghost" id="hintReset" type="button">Rimetti tutti i pezzi</button>
+              <button class="btn primary" id="hintClose" type="button">Chiudi</button>
+
+              <p class="tip">Tip: puoi trascinare veloce, non serve precisione. 😉</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: il buio -->
+    <section class="slide story-slide dark" id="slide2" aria-label="Storia 1">
+      <div class="story-content">
+<div class="story-lines">
+          <p class="story-line" data-delay="0">C’era un periodo in cui tutto era fermo.</p>
+          <p class="story-line" data-delay="1200">Le notti erano lunghe.</p>
+          <p class="story-line" data-delay="2400">E io non sapevo più dove stessi andando.</p>
+        </div>
+        <div class="story-nav"><button class="btn ghost story-prev" type="button">← Indietro</button>
+        <button class="btn primary story-next" data-next="3" type="button">Continua ➜</button></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: inizio inatteso -->
+    <section class="slide story-slide dark has-light" id="slide3" aria-label="Storia 2">
+      <div class="story-content">
+<div class="story-lines">
+          <p class="story-line" data-delay="0">Poi, qualcosa è successo.</p>
+          <p class="story-line" data-delay="1200">Grazie a una persona che ha fatto da ponte.</p>
+          <p class="story-line" data-delay="2400">E ho trovato il coraggio di buttarmi.</p>
+        </div>
+        <div class="story-nav"><button class="btn ghost story-prev" type="button">← Indietro</button>
+        <button class="btn primary story-next" data-next="4" type="button">Continua ➜</button></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: chiamate -->
+    <section class="slide story-slide" id="slide4" aria-label="Storia 3">
+      
+      <div class="bg-float bg-bla" id="bgBla" aria-hidden="true"></div>
+<div class="story-content">
+<div class="story-lines">
+          <p class="story-line" data-delay="0">Abbiamo parlato tantissimo.</p>
+          <p class="story-line" data-delay="1200">Telefonate, videochiamate…</p>
+          <p class="story-line" data-delay="2400">e dentro di me tornava la “linfa vitale”.</p>
+        </div>
+        <div class="story-nav"><button class="btn ghost story-prev" type="button">← Indietro</button>
+        <button class="btn primary story-next" data-next="5" type="button">Continua ➜</button></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: sushi -->
+    <section class="slide story-slide" id="slide5" aria-label="Storia 4">
+<div class="bg-float bg-emoji" id="bgEmoji" aria-hidden="true"></div>
+<div class="story-content">
+<div class="story-lines">
+          <p class="story-line" data-delay="0">La prima volta dal vivo… al sushi.</p>
+          <p class="story-line" data-delay="1200">Ed era come conoscerci da anni.</p>
+          <p class="story-line" data-delay="2400">Perché, in fondo, ci stavamo già conoscendo davvero.</p>
+        </div>
+        <div class="story-nav"><button class="btn ghost story-prev" type="button">← Indietro</button>
+        <button class="btn primary story-next" data-next="6" type="button">Continua ➜</button></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: noi + san valentino -->
+    
+    <!-- SLIDE 6: capitolo 5 (tasto schivo) -->
+    <section class="slide story-slide" id="slide6" aria-label="Storia 5">
+      <div class="story-content">
+<div class="story-lines">
+          <p class="story-line" data-delay="0">Siamo due capoccioni 😄</p>
+          <p class="story-line" data-delay="1200">Uno testardo e delicato…</p>
+          <p class="story-line" data-delay="2400">Uno rompicoglioni e ipersensibile…</p>
+          <p class="story-line" data-delay="3600">E forse… la sensibilità è proprio ciò che ci accomuna. 💘</p>
+        </div>
+        <div class="final">
+          <div class="final-big">Buon San Valentino ❤️</div>
+          <div class="final-small">…e questo è solo l’inizio.</div>
+        </div>
+              <button class="btn primary" id="btnCh5Continue" type="button">Continua ➜</button>
+      </div>
+
+      <div class="ch5-refresh" id="ch5Refresh" hidden>
+        <div class="refresh-text" id="refreshText">
+          Ok… adesso tocca a te 😄<br>
+          Dovevamo “partire”…<br>
+          ma qualcuno qui è un po’ timido.
+        </div>
+        <button class="btn primary shy-btn" id="btnShyStart" type="button">Partiamo</button>
+        <div class="shy-message" id="shyMessage" hidden>
+          Se proprio insisti… 💘<br>
+          allora ecco il riassunto del nostro piccolo, enorme percorso.
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- SLIDE 7: intro album (typing + auto) -->
+    <section class="slide story-slide" id="slide7" aria-label="Intro album">
+      <div class="intro-wrap">
+        <div class="intro-typing" id="introTyping" data-text="Adesso, amore… riguardiamo insieme tutto ciò che abbiamo passato finora. 💘"></div>
+        <div class="intro-cursor" id="introCursor" aria-hidden="true">|</div>
+        <button class="intro-btn" id="openGalleryBtn" type="button" hidden>Iniziamo 💘</button>
+      </div>
+    </section>
+
+
+  </div>
+
+  
+  <!-- ERROR OVERLAY (si apre solo in caso di errori JS) -->
+  <div class="errorOverlay" id="errorOverlay" hidden aria-hidden="true">
+    <div class="errorPanel" role="dialog" aria-modal="true" aria-label="Errore del sito">
+      <div class="errorTitle">Ops… c’è un errore tecnico 😅</div>
+      <div class="errorSub">Copia questo messaggio e mandamelo, così lo sistemo subito:</div>
+      <pre class="errorText" id="errorText"></pre>
+      <button class="btn primary" id="errorClose" type="button">Chiudi</button>
+    </div>
+</div>
+
+  <script src="./js/app.js?v=3"></script>
+</body>
+</html>
